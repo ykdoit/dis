@@ -11,6 +11,7 @@ import { useAdminNav } from '../composables/useAdminNav'
 import { confirmDialog } from '../composables/useConfirm'
 import { toast } from '../composables/useToast'
 import { contentTypeLabel, formatDateTime, statusLabel, statusTone } from '../utils/admin'
+import ContentPreviewDrawer from './ContentPreviewDrawer.vue'
 import RichTextEditor from './RichTextEditor.vue'
 import UiAlert from './ui/UiAlert.vue'
 import UiBadge from './ui/UiBadge.vue'
@@ -94,6 +95,8 @@ const contentForm = ref({
 const showRejectDialog = ref(false)
 const rejectTarget = ref<ContentItem | null>(null)
 const rejectComment = ref('')
+const showPreview = ref(false)
+const previewItem = ref<ContentItem | null>(null)
 
 function resetMessages() {
   error.value = ''
@@ -291,6 +294,11 @@ function resetContentForm() {
     learning_minutes: 0,
     attachments: [],
   }
+}
+
+function openPreview(row: ContentItem) {
+  previewItem.value = row
+  showPreview.value = true
 }
 
 function openCreateContent(type = 'article') {
@@ -652,6 +660,9 @@ onMounted(() => {
                 <td class="num">{{ formatDateTime(item.updated_at || item.created_at) }}</td>
                 <td>
                   <div class="ui-actions">
+                    <button type="button" class="ui-link-btn" @click="openPreview(item)">
+                      <UiIcon name="eye" :size="14" />预览
+                    </button>
                     <button v-if="can('cms:content:write')" type="button" class="ui-link-btn" @click="editContent(item)">编辑</button>
                     <button
                       v-if="can('cms:content:write') && ['draft', 'rejected'].includes(item.status)"
@@ -859,6 +870,14 @@ onMounted(() => {
         <UiButton variant="danger" :loading="loading" @click="confirmReject">确认驳回</UiButton>
       </template>
     </UiModal>
+
+    <!-- H5 内容预览 -->
+    <ContentPreviewDrawer
+      v-model="showPreview"
+      :content="previewItem"
+      :disaster-name="previewItem?.disaster_name || disasterName(previewItem?.disaster_id)"
+      :category-name="previewItem?.category_name || categoryName(previewItem?.category_id)"
+    />
   </section>
 </template>
 
