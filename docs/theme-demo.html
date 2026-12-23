@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>管理后台配色方案预览</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 36px 32px 64px;
+    background: #eef1f4;
+    color: #18212f;
+    font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 13px;
+  }
+  .page-head { max-width: 1480px; margin: 0 auto 26px; }
+  .page-head h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: -0.02em; }
+  .page-head p { margin: 0; color: #5b6776; }
+  .grid { max-width: 1480px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  @media (max-width: 1080px) { .grid { grid-template-columns: 1fr; } body { padding: 24px 16px 48px; } }
+  .scheme { display: flex; flex-direction: column; gap: 12px; }
+  .scheme-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .scheme-head h2 { margin: 0; font-size: 16px; }
+  .scheme-head small { color: #647081; }
+  .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+  .swatch { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #5b6776; }
+  .swatch i { width: 18px; height: 18px; border-radius: 5px; border: 1px solid rgba(0,0,0,.1); display: inline-block; }
+  .mock {
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: 0 10px 32px rgba(15, 23, 42, .16);
+    display: grid;
+    grid-template-columns: 128px 1fr;
+    grid-template-rows: 46px 1fr;
+    height: 350px;
+    font-size: 11px;
+  }
+  .mock-top { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; background: var(--top); border-bottom: 1px solid var(--border); }
+  .brand { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 12px; color: var(--text); }
+  .brand i { width: 20px; height: 20px; border-radius: 6px; background: var(--grad); display: inline-block; }
+  .top-right { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+  .avatar { width: 22px; height: 22px; border-radius: 50%; background: var(--weak); color: var(--primary); display: grid; place-items: center; font-weight: 700; }
+  .mock-side { background: var(--side); border-right: 1px solid var(--border); padding: 12px 8px; display: flex; flex-direction: column; gap: 4px; }
+  .side-item { padding: 7px 9px; border-radius: 6px; color: var(--muted); }
+  .side-item.active { background: var(--active); color: var(--primary); font-weight: 600; border: 1px solid var(--active-border); }
+  .mock-main { padding: 14px; overflow: hidden; background: var(--main); }
+  .mock-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .mock-title strong { font-size: 14px; }
+  .btn { border: 0; padding: 6px 10px; border-radius: 6px; background: var(--grad); color: var(--btn-text, #fff); font-weight: 600; font-size: 11px; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .metric { padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+  .metric small { display: block; color: var(--muted); font-size: 10px; margin-bottom: 4px; }
+  .metric b { font-size: 17px; color: var(--text); }
+  .metric b span { font-size: 10px; color: var(--primary); margin-left: 4px; }
+  .panel { border: 1px solid var(--border); border-radius: 8px; background: var(--panel); overflow: hidden; }
+  .panel-head { padding: 8px 10px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; color: var(--text); font-weight: 600; }
+  .panel-head span { color: var(--muted); font-weight: 400; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 500; font-size: 10px; background: var(--th); }
+  td { color: var(--text-2); }
+  tr:last-child td { border-bottom: none; }
+  .pill { display: inline-block; padding: 1px 7px; border-radius: 99px; background: var(--weak); color: var(--primary); border: 1px solid var(--active-border); font-size: 10px; }
+  .scheme-note { margin: 0; color: #5b6776; line-height: 1.6; }
+
+  .theme-a {
+    --bg: #07110f; --side: #0b1715; --top: rgba(9,20,18,.92); --main: #07110f;
+    --panel: #101f1c; --th: rgba(8,20,18,.5); --border: rgba(148,184,174,.16);
+    --text: #e7f3ef; --text-2: #b5cbc4; --muted: #93afa7;
+    --primary: #2dd4bf; --weak: rgba(45,212,191,.14); --active: rgba(45,212,191,.12);
+    --active-border: rgba(45,212,191,.3); --grad: linear-gradient(135deg,#2dd4bf,#0f766e);
+  }
+  .theme-b {
+    --bg: #141312; --side: #1a1816; --top: rgba(24,22,20,.94); --main: #141312;
+    --panel: #24211e; --th: rgba(20,19,18,.6); --border: rgba(214,198,178,.16);
+    --text: #f5efe7; --text-2: #d1c4b5; --muted: #b8ada0;
+    --primary: #f59e0b; --weak: rgba(245,158,11,.14); --active: rgba(217,119,6,.18);
+    --active-border: rgba(245,158,11,.34); --grad: linear-gradient(135deg,#f59e0b,#b45309);
+  }
+  .theme-c {
+    --bg: #0b1020; --side: #0f1529; --top: rgba(13,18,38,.94); --main: #0b1020;
+    --panel: #18213a; --th: rgba(11,16,32,.55); --border: rgba(165,180,252,.17);
+    --text: #eef2ff; --text-2: #c7d2fe; --muted: #a5b4fc;
+    --primary: #818cf8; --weak: rgba(99,102,241,.16); --active: rgba(99,102,241,.2);
+    --active-border: rgba(129,140,248,.36); --grad: linear-gradient(135deg,#6366f1,#4f46e5);
+  }
+  .theme-d {
+    --bg: #f5f7fa; --side: #ffffff; --top: #ffffff; --main: #f5f7fa;
+    --panel: #ffffff; --th: #f8fafc; --border: #dce3ea;
+    --text: #1f2937; --text-2: #4b5563; --muted: #64748b;
+    --primary: #0f766e; --weak: rgba(15,118,110,.09); --active: rgba(15,118,110,.08);
+    --active-border: rgba(15,118,110,.25); --grad: linear-gradient(135deg,#0f766e,#115e59);
+  }
+</style>
+</head>
+<body>
+<div class="page-head">
+  <h1>管理后台配色方案预览</h1>
+  <p>以下为同构页面 mock，仅用于比较色彩与层级，不代表最终数据与布局。确认方案后统一应用到后台、公众端 H5 与推演工作台。</p>
+</div>
+<div class="grid" id="grid"></div>
+<script>
+const schemes = [
+  {
+    key: 'a', name: '方案 A · 松石青绿（推荐）', tag: '沉稳 / 护眼 / 辨识度高',
+    colors: [['#07110F','背景'], ['#101F1C','面板'], ['#2DD4BF','主色'], ['#0F766E','深主色'], ['#99F6E4','强调']],
+    note: '深墨绿搭配松石青，适合应急、科普与长时间查看数据，和当前蓝色方案区分明显。'
+  },
+  {
+    key: 'b', name: '方案 B · 暖石墨 + 琥珀', tag: '政务值班 / 应急指挥感',
+    colors: [['#141312','背景'], ['#24211E','面板'], ['#F59E0B','主色'], ['#B45309','深主色'], ['#FBBF24','强调']],
+    note: '暖色主调更有警示感，适合应急类系统，整体比青绿色更温暖。'
+  },
+  {
+    key: 'c', name: '方案 C · 靛青紫 + 冰蓝', tag: '科技 / 数据大屏',
+    colors: [['#0B1020','背景'], ['#18213A','面板'], ['#6366F1','主色'], ['#4F46E5','深主色'], ['#38BDF8','强调']],
+    note: '保留深色科技感，用靛青紫替代蓝色，适合数据看板与推演场景。'
+  },
+  {
+    key: 'd', name: '方案 D · 浅色政务风', tag: '正式 / 清晰 / 适合汇报',
+    colors: [['#F5F7FA','背景'], ['#FFFFFF','面板'], ['#0F766E','主色'], ['#115E59','深主色'], ['#64748B','辅助文字']],
+    note: '白灰底搭配深青绿，正式清晰；由于现有组件按深色编写，切换后需额外检查对比度。'
+  }
+];
+
+const mockHtml = (key) => `
+  <div class="mock theme-${key}">
+    <div class="mock-top">
+      <div class="brand"><i></i>自然灾害公众科普 · 管理后台</div>
+      <div class="top-right"><span>搜索</span><span class="avatar">管</span></div>
+    </div>
+    <aside class="mock-side">
+      <div class="side-item active">内容管理</div>
+      <div class="side-item">媒体资源</div>
+      <div class="side-item">避难场所</div>
+      <div class="side-item">题库活动</div>
+      <div class="side-item">统计看板</div>
+      <div class="side-item">系统管理</div>
+    </aside>
+    <main class="mock-main">
+      <div class="mock-title"><strong>内容审核</strong><button class="btn">+ 新建内容</button></div>
+      <div class="metrics">
+        <div class="metric"><small>待审核</small><b>12 <span>+3</span></b></div>
+        <div class="metric"><small>已发布</small><b>328</b></div>
+        <div class="metric"><small>本周访问</small><b>1.2w <span>+8.4%</span></b></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">最新内容 <span>查看全部</span></div>
+        <table>
+          <thead><tr><th>标题</th><th>分类</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr><td>地震发生时如何科学避险</td><td>应急科普</td><td><span class="pill">已发布</span></td></tr>
+            <tr><td>暴雨预警等级与防御指引</td><td>气象灾害</td><td><span class="pill">审核中</span></td></tr>
+            <tr><td>家庭应急物资储备清单</td><td>应急准备</td><td><span class="pill">已发布</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>`;
+
+document.getElementById('grid').innerHTML = schemes.map((s) => `
+  <section class="scheme">
+    <div class="scheme-head"><h2>${s.name}</h2><small>${s.tag}</small></div>
+    <div class="swatches">${s.colors.map(([hex, label]) => `<span class="swatch"><i style="background:${hex}"></i>${label} ${hex}</span>`).join('')}</div>
+    ${mockHtml(s.key)}
+    <p class="scheme-note">${s.note}</p>
+  </section>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+backend/.venv/
+backend/.pytest_cache/
+
+# Node / frontend build
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Runtime data & local database
+backend/data/natdis.db
+backend/data/natdis.db-*
+backend/data/natdis.db.bak-*
+backend/data/runs/
+backend/data/raw/
+backend/data/reports/
+backend/data/videos/
+backend/data/civic/attachment/
+backend/data/civic/other/*.txt
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Tooling / OS
+.mimosa/
+backend/.mimosa/
+frontend/.mimosa/
+.DS_Store
+*.log

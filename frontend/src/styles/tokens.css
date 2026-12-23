@@ -1,0 +1,105 @@
+:root {
+  color-scheme: dark;
+
+  --c-bg: #070c16;
+  --c-bg-2: #0a111e;
+  --c-panel: #0e1624;
+  --c-panel-2: #131e30;
+  --c-panel-3: #19273d;
+  --c-border: rgba(148, 163, 184, 0.14);
+  --c-border-strong: rgba(148, 163, 184, 0.28);
+  --c-field: #0b1424;
+  --c-row-hover: rgba(59, 130, 246, 0.07);
+
+  --c-text: #e9eff8;
+  --c-text-2: #94a6c0;
+  --c-text-3: #64748b;
+
+  --c-primary: #3b82f6;
+  --c-primary-strong: #2563eb;
+  --c-primary-weak: rgba(59, 130, 246, 0.16);
+  --c-accent: #22d3ee;
+  --c-danger: #f87171;
+  --c-warn: #fbbf24;
+  --c-ok: #34d399;
+
+  --grad-primary: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  --grad-brand: linear-gradient(135deg, #22d3ee 0%, #3b82f6 55%, #6366f1 100%);
+  --grad-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 40%);
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.24);
+  --shadow-2: 0 16px 48px rgba(0, 0, 0, 0.42);
+  --shadow-glow: 0 0 0 1px rgba(59, 130, 246, 0.22), 0 8px 28px rgba(37, 99, 235, 0.26);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --font-sans: 'Inter', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --t-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-base: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* 管理后台：浅色企业控制台主题 */
+:root[data-app='admin'] {
+  color-scheme: light;
+
+  --c-bg: #f3f5f9;
+  --c-bg-2: #edf0f5;
+  --c-panel: #ffffff;
+  --c-panel-2: #f7f8fb;
+  --c-panel-3: #eef1f6;
+  --c-border: #e6e9ef;
+  --c-border-strong: #d3d9e3;
+  --c-field: #ffffff;
+  --c-row-hover: #f5f8ff;
+
+  --c-text: #18202f;
+  --c-text-2: #5a667a;
+  --c-text-3: #8b95a7;
+
+  --c-primary: #2563eb;
+  --c-primary-strong: #1d4ed8;
+  --c-primary-weak: #eef4ff;
+  --c-accent: #2563eb;
+  --c-danger: #dc2626;
+  --c-warn: #d97706;
+  --c-ok: #16a34a;
+
+  --grad-primary: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  --grad-brand: linear-gradient(135deg, #38bdf8 0%, #3b82f6 55%, #6366f1 100%);
+  --grad-panel: none;
+
+  /* 侧栏专用色板 */
+  --c-sidebar: #0e1a2e;
+  --c-sidebar-2: #122139;
+  --c-sidebar-text: #9fb0c8;
+  --c-sidebar-text-strong: #f2f6fc;
+  --c-sidebar-border: rgba(255, 255, 255, 0.07);
+  --c-sidebar-active: rgba(59, 130, 246, 0.22);
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.05);
+  --shadow-2: 0 16px 48px rgba(15, 23, 42, 0.16);
+  --shadow-glow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+
+  --ui-sidebar-w: 236px;
+  --ui-sidebar-collapsed-w: 72px;
+  --ui-topbar-h: 60px;
+}
